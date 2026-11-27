@@ -1,0 +1,30 @@
+{% extends 'market/base.html' %}
+
+{% block title %}Удалить {{ item.title }}{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <a href="{% url 'market:profile' %}" class="text-decoration-none" style="color: var(--pearl-primary);">
+        ← Назад в профиль
+    </a>
+</div>
+
+<div class="profile-section" style="max-width: 600px; margin: 0 auto;">
+    <h3>🗑️ Удалить вещь</h3>
+    
+    <p style="font-size: 1.1rem; color: var(--pearl-text);">
+        Вы уверены, что хотите удалить <strong>"{{ item.title }}"</strong>?
+    </p>
+    <p style="color: var(--pearl-muted);">
+        Это действие нельзя отменить.
+    </p>
+    
+    <form method="POST" style="margin-top: 20px;">
+        {% csrf_token %}
+        <div style="display: flex; gap: 10px;">
+            <button type="submit" class="btn-logout" style="background-color: #dc3545;">Да, удалить</button>
+            <a href="{% url 'market:profile' %}" class="btn-pearl" style="background-color: var(--pearl-muted); color: var(--pearl-dark);">Отмена</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

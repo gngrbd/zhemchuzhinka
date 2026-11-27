@@ -1,0 +1,25 @@
+{% extends 'market/base.html' %}
+
+{% block title %}Добавить вещь{% endblock %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 0 auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+    <h2 style="color: #3D5A80; margin-bottom: 20px;">🐚 Добавить новую жемчужинку</h2>
+    
+    <!-- Ссылка назад -->
+    <a href="{% url 'market:home' %}" style="color: #5B7FBF; text-decoration: none; display: inline-block; margin-bottom: 20px;">
+        ← Назад к списку
+    </a>
+
+    <!-- Форма -->
+    <form method="POST" style="display: flex; flex-direction: column; gap: 15px;">
+        {% csrf_token %} <!-- Обязательная защита Django от CSRF-атак (доп. балл по безопасности!) -->
+        
+        {{ form.as_p }} <!-- Django сам отрисует поля формы с нашими подсказками -->
+        
+        <button type="submit" style="background: #E07A5F; color: white; padding: 15px; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; font-weight: bold; margin-top: 10px;">
+            Опубликовать вещь
+        </button>
+    </form>
+</div>
+{% endblock %}

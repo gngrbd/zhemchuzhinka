@@ -1,0 +1,82 @@
+{% extends 'market/base.html' %}
+
+{% block title %}{{ item.title }}{% endblock %}
+
+{% block content %}
+<!-- Ссылка назад -->
+<div class="mb-4">
+    <a href="{% url 'market:home' %}" class="text-decoration-none" style="color: var(--pearl-primary); font-weight: 500;">
+        ← Назад к списку вещей
+    </a>
+</div>
+
+<!-- Основной контейнер: фото + инфо -->
+<div class="item-detail-container">
+    <div class="row g-0">
+        
+        <!-- ЛЕВАЯ КОЛОНКА: Фото -->
+        <div class="col-md-6">
+            <div class="item-photo-wrapper">
+                {% if item.image_url %}
+                    <img src="{{ item.image_url }}" alt="{{ item.title }}">
+                {% else %}
+                    <!-- Заглушка с жемчужиной -->
+                    <div class="item-photo-placeholder">🐚</div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- ПРАВАЯ КОЛОНКА: Инфо в рамке -->
+        <div class="col-md-6">
+            <div class="item-info-wrapper">
+                <div class="item-info-box">
+                    
+                    <!-- Название -->
+                    <h1 class="item-title">{{ item.title }}</h1>
+
+                    <!-- Мета: категория + статус -->
+                    <div class="item-meta">
+                        <span class="badge-pearl badge-category">{{ item.category.name }}</span>
+                        <span class="badge-pearl badge-status">{{ item.get_status_display }}</span>
+                    </div>
+
+                    <!-- Описание -->
+                    <p class="item-description">{{ item.description }}</p>
+
+                    <!-- Теги -->
+                    {% if tags %}
+                    <div class="item-tags">
+                        {% for tag in tags %}
+                            <span class="tag-badge">{{ tag.name }}</span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+
+                    <!-- Детали -->
+                    <div class="item-details">
+                        <p><strong>Владелец:</strong> {{ item.owner.username }}</p>
+                        <p><strong>Добавлено:</strong> {{ item.created_at|date:"d.m.Y H:i" }}</p>
+                    </div>
+
+                    <!-- Кнопка обмена -->
+                    {% if user.is_authenticated and item.owner != user %}
+                        <a href="{% url 'market:create_exchange_request' item.id %}" class="btn-exchange">
+                            🤝 Предложить обмен
+                        </a>
+                    {% elif user.is_authenticated and item.owner == user %}
+                        <p style="text-align: center; color: var(--pearl-muted); font-style: italic; margin: 0;">
+                            Это ваша вещь
+                        </p>
+                    {% else %}
+                        <a href="{% url 'market:login' %}" class="btn-exchange" style="background-color: var(--pearl-primary);">
+                            Войдите, чтобы предложить обмен
+                        </a>
+                    {% endif %}
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

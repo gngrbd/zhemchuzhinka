@@ -1,0 +1,23 @@
+{% extends 'market/base.html' %}
+
+{% block title %}Регистрация{% endblock %}
+
+{% block content %}
+<div style="max-width: 500px; margin: 0 auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+    <h2 style="color: #3D5A80; margin-bottom: 20px;">🐚 Регистрация в Жемчужинке</h2>
+    
+    <form method="POST" style="display: flex; flex-direction: column; gap: 15px;">
+        {% csrf_token %}
+        
+        {{ form.as_p }}
+        
+        <button type="submit" style="background: #E07A5F; color: white; padding: 15px; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; font-weight: bold;">
+            Зарегистрироваться
+        </button>
+    </form>
+    
+    <p style="text-align: center; margin-top: 20px;">
+        Уже есть аккаунт? <a href="{% url 'market:login' %}" style="color: #5B7FBF;">Войти</a>
+    </p>
+</div>
+{% endblock %}

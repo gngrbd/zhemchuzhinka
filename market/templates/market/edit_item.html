@@ -1,0 +1,25 @@
+{% extends 'market/base.html' %}
+
+{% block title %}Редактировать {{ item.title }}{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <a href="{% url 'market:profile' %}" class="text-decoration-none" style="color: var(--pearl-primary);">
+        ← Назад в профиль
+    </a>
+</div>
+
+<div class="profile-section" style="max-width: 600px; margin: 0 auto;">
+    <h3>✏️ Редактировать вещь</h3>
+    
+    <form method="POST" style="display: flex; flex-direction: column; gap: 15px;">
+        {% csrf_token %}
+        {{ form.as_p }}
+        
+        <div style="display: flex; gap: 10px; margin-top: 20px;">
+            <button type="submit" class="btn-pearl">Сохранить</button>
+            <a href="{% url 'market:delete_item' item.id %}" class="btn-logout" style="background-color: #dc3545;">Удалить</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

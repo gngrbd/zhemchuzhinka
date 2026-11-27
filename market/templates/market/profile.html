@@ -1,0 +1,108 @@
+{% extends 'market/base.html' %}
+
+{% block title %}Личный кабинет{% endblock %}
+
+{% block content %}
+<!-- Приветствие -->
+<div class="profile-greeting">
+    <h2>👋 Привет, {{ user.username }}!</h2>
+    <p>Добро пожаловать в личный кабинет Жемчужинки</p>
+    <a href="{% url 'market:logout' %}" class="btn-logout">Выйти</a>
+</div>
+
+<!-- Мои вещи -->
+<div class="profile-section">
+    <h3>📦 Мои вещи ({{ user_items.count }})</h3>
+    
+    {% if user_items %}
+    <div class="row g-3">
+        {% for item in user_items %}
+        <div class="col-12 col-sm-6 col-lg-4">
+            <div class="profile-item-card">
+                <h4>{{ item.title }}</h4>
+                <p><strong>Категория:</strong> {{ item.category.name }}</p>
+                <p>{{ item.description|truncatewords:15 }}</p>
+                <p><strong>Статус:</strong> 
+                    <span class="badge-pearl badge-status">{{ item.get_status_display }}</span>
+                </p>
+                
+                <!-- Кнопки управления -->
+                <div style="margin-top: 15px; display: flex; gap: 10px; flex-wrap: wrap;">
+                    <a href="{% url 'market:item_detail' item.id %}" class="btn-pearl" style="padding: 8px 15px; font-size: 0.9rem;">
+                        Просмотр
+                    </a>
+                    <a href="{% url 'market:edit_item' item.id %}" class="btn-pearl" style="padding: 8px 15px; font-size: 0.9rem; background-color: var(--pearl-primary);">
+                        Редактировать
+                    </a>
+                    <a href="{% url 'market:delete_item' item.id %}" class="btn-pearl" style="padding: 8px 15px; font-size: 0.9rem; background-color: #dc3545;">
+                        Удалить
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <p>У вас пока нет вещей. <a href="{% url 'market:add_item' %}">Добавить первую!</a></p>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Отправленные заявки -->
+<div class="profile-section">
+    <h3>📤 Мои заявки на обмен ({{ sent_requests.count }})</h3>
+    
+    {% if sent_requests %}
+        {% for req in sent_requests %}
+        <div class="exchange-request-card sent">
+            <p><strong>Я предлагаю:</strong> {{ req.offered_item.title }}</p>
+            <p><strong>Хочу получить:</strong> {{ req.wanted_item.title }}</p>
+            <p><strong>Статус:</strong> 
+                {% if req.status == 'pending' %}
+                    <span class="status-pending">⏳ На рассмотрении</span>
+                {% elif req.status == 'accepted' %}
+                    <span class="status-accepted">✅ Принят</span>
+                {% else %}
+                    <span class="status-rejected">❌ Отклонен</span>
+                {% endif %}
+            </p>
+            <p style="font-size: 0.85rem; color: var(--pearl-muted);">{{ req.created_at|date:"d.m.Y H:i" }}</p>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="empty-state">
+            <p>Вы ещё не отправляли заявки на обмен.</p>
+        </div>
+    {% endif %}
+</div>
+
+<!-- Полученные заявки -->
+<div class="profile-section">
+    <h3>📥 Заявки на мои вещи ({{ received_requests.count }})</h3>
+    
+    {% if received_requests %}
+        {% for req in received_requests %}
+        <div class="exchange-request-card received">
+            <p><strong>От:</strong> {{ req.from_user.username }}</p>
+            <p><strong>Предлагает:</strong> {{ req.offered_item.title }}</p>
+            <p><strong>За вашу вещь:</strong> {{ req.wanted_item.title }}</p>
+            <p><strong>Статус:</strong> 
+                {% if req.status == 'pending' %}
+                    <span class="status-pending">⏳ На рассмотрении</span>
+                {% elif req.status == 'accepted' %}
+                    <span class="status-accepted">✅ Принят</span>
+                {% else %}
+                    <span class="status-rejected">❌ Отклонен</span>
+                {% endif %}
+            </p>
+            <p style="font-size: 0.85rem; color: var(--pearl-muted);">{{ req.created_at|date:"d.m.Y H:i" }}</p>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="empty-state">
+            <p>Никто ещё не предложил обмен с вашими вещами.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

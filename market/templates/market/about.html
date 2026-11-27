@@ -1,0 +1,83 @@
+{% extends 'market/base.html' %}
+
+{% block title %}О нас{% endblock %}
+
+{% block content %}
+<!-- Ссылка назад -->
+<div class="mb-4">
+    <a href="{% url 'market:home' %}" class="text-decoration-none" style="color: var(--pearl-primary); font-weight: 500;">
+        ← На главную
+    </a>
+</div>
+
+<!-- Основной контейнер -->
+<div class="item-detail-container">
+    <div class="row g-0">
+        
+        <!-- Левая колонка: декоративная -->
+        <div class="col-md-5">
+            <div class="item-photo-wrapper" style="background: linear-gradient(135deg, var(--pearl-primary) 0%, var(--pearl-dark) 100%);">
+                <div style="text-align: center; color: #fff; padding: 40px;">
+                    <div style="font-size: 8rem; margin-bottom: 20px;">🐚</div>
+                    <h2 style="color: #fff; font-size: 2.5rem; margin: 0;">Жемчужинка</h2>
+                    <p style="color: rgba(255,255,255,0.9); font-size: 1.2rem; margin-top: 10px;">
+                        барахолка для обмена вещами
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Правая колонка: текст -->
+        <div class="col-md-7">
+            <div class="item-info-wrapper">
+                <div class="item-info-box">
+                    
+                    <!-- Заголовок -->
+                    <h1 class="item-title">О проекте</h1>
+
+                    <!-- Идея -->
+                    <div style="margin-bottom: 25px;">
+                        <h3 style="color: var(--pearl-primary); font-size: 1.3rem; margin-bottom: 15px;">
+                            💡 Наша идея
+                        </h3>
+                        <p class="item-description">
+                            <strong>Жемчужинка</strong> — это место, где вещи находят вторую жизнь. 
+                            Мы верим, что у каждой вещи есть своя история и свой человек, который 
+                            оценит её по достоинству.
+                        </p>
+                        <p class="item-description" style="margin-top: 15px;">
+                            Вместо того чтобы выбрасывать или продавать за бесценок, почему бы 
+                            не обменять? Может быть, ваша ненужная куртка — это чья-то мечта, 
+                            а чужая гитара — то, что вы искали годами.
+                        </p>
+                    </div>
+
+                    <!-- Для чего сайт -->
+                    <div style="margin-bottom: 25px;">
+                        <h3 style="color: var(--pearl-primary); font-size: 1.3rem; margin-bottom: 15px;">
+                            🎯 Для чего этот сайт
+                        </h3>
+                        <ul style="color: var(--pearl-text); font-size: 1.05rem; line-height: 1.8; padding-left: 20px;">
+                            <li>Найти новое применение вещам, которые вам больше не нужны</li>
+                            <li>Обменяться с другими людьми без денег</li>
+                            <li>Дать вещам вторую жизнь и уменьшить потребление</li>
+                            <li>Найти что-то уникальное и особенное</li>
+                        </ul>
+                    </div>
+
+                    <!-- Пожелание -->
+                    <div style="background: var(--pearl-bg); padding: 25px; border-radius: 8px; border-left: 4px solid var(--pearl-gold);">
+                        <p style="color: var(--pearl-dark); font-size: 1.1rem; font-style: italic; margin: 0;">
+                            🌊 Мы желаем каждому найти свою <strong>жемчужинку</strong> — 
+                            ту самую вещь, которая сделает вас счастливым. 
+                            Пусть ваш обмен будет удачным!
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

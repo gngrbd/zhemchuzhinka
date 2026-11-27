@@ -1,0 +1,51 @@
+{% extends 'market/base.html' %}
+
+{% block title %}Главная страница{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="text-center">Доступные вещи для обмена</h2>
+    </div>
+</div>
+
+{% if items %}
+<div class="row g-4">
+    {% for item in items %}
+    <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
+        <a href="{% url 'market:item_detail' item.id %}" class="text-decoration-none">
+            <div class="card card-pearl h-100">
+
+                <!-- ШАПКА: жемчужинка + название -->
+                <div class="card-pearl-header">
+                    <span class="pearl-dot"></span>
+                    <h5 class="card-title">{{ item.title }}</h5>
+                </div>
+
+                <!-- БЕЙДЖИ: категория + статус -->
+                <div class="card-pearl-badges">
+                    <span class="badge-pearl badge-category">{{ item.category.name }}</span>
+                    <span class="badge-pearl badge-status">{{ item.get_status_display }}</span>
+                </div>
+
+                <!-- ОПИСАНИЕ -->
+                <p class="card-pearl-desc">{{ item.description|truncatewords:18 }}</p>
+
+                <!-- ПОДВАЛ: дата -->
+                <div class="card-pearl-footer">
+                    Добавлено: {{ item.created_at|date:"d.m.Y" }}
+                </div>
+
+            </div>
+        </a>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="row">
+    <div class="col-12 text-center">
+        <p class="text-muted">Пока нет доступных вещей для обмена.</p>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
