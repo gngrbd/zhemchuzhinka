@@ -521,3 +521,48 @@ h1, h2, h3, h4 {
     color: var(--pearl-primary);
     font-weight: bold;
 }
+
+
+/* ============================================
+   АДАПТАЦИЯ ФОРМ ПОД ТЁМНУЮ ТЕМУ
+   ============================================ */
+.form-card {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.form-card a:not(.btn-pearl):not(.btn-logout) {
+    color: #5B7FBF;
+}
+
+[data-theme="dark"] .form-card a:not(.btn-pearl):not(.btn-logout) {
+    color: var(--pearl-gold);
+}
+
+[data-theme="dark"] .profile-section input:not([type="checkbox"]):not([type="submit"]),
+[data-theme="dark"] .profile-section textarea,
+[data-theme="dark"] .profile-section select {
+    background-color: #1A202C;
+    color: #E2E8F0;
+    border: 1px solid #4A5568;
+    color-scheme: dark;
+}
+
+[data-theme="dark"] .profile-section input::placeholder,
+[data-theme="dark"] .profile-section textarea::placeholder {
+    color: #A0AEC0;
+}
+
+[data-theme="dark"] .profile-section input:focus,
+[data-theme="dark"] .profile-section textarea:focus,
+[data-theme="dark"] .profile-section select:focus {
+    background-color: #1A202C;
+    color: #E2E8F0;
+    border-color: var(--pearl-gold);
+    box-shadow: 0 0 0 0.2rem rgba(159, 216, 203, 0.25);
+}
+
+[data-theme="dark"] .profile-section .helptext,
+[data-theme="dark"] .profile-section label {
+    color: var(--pearl-text);
+}
