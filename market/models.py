@@ -2,7 +2,6 @@ from django.db import models
 from django.contrib.auth.models import User
 
 
-# Таблица 1: Категория вещей
 class Category(models.Model):
     """Категория вещи (Одежда, Электроника, Книги и т.д.)"""
     name = models.CharField(
@@ -24,7 +23,6 @@ class Category(models.Model):
         verbose_name_plural = "Категории"
 
 
-# Таблица 2: Тег (для связи многие-ко-многим - доп. баллы!)
 class Tag(models.Model):
     """Тег для вещи (Винтаж, Новое, Ручная работа и т.д.)"""
     name = models.CharField(
@@ -41,7 +39,6 @@ class Tag(models.Model):
         verbose_name_plural = "Теги"
 
 
-# Таблица 3: Вещь (Item)
 class Item(models.Model):
     """Вещь, которую можно обменять"""
     STATUS_CHOICES = [
@@ -66,7 +63,6 @@ class Item(models.Model):
         verbose_name="Категория",
         help_text="Выберите категорию"
     )
-    # Связь многие-ко-многим с тегами (доп. баллы!)
     tags = models.ManyToManyField(
         Tag,
         blank=True,
@@ -93,6 +89,22 @@ class Item(models.Model):
         verbose_name="Ссылка на фото",
         help_text="URL изображения вещи"
     )
+    exchange_wishlist = models.CharField(
+        max_length=200,
+        blank=True,
+        verbose_name="На что хочу обменять",
+        help_text="Например: органайзер, книги или настольная игра"
+    )
+    allow_money = models.BooleanField(
+        default=False,
+        verbose_name="Возможен обмен на деньги"
+    )
+    price = models.PositiveIntegerField(
+        null=True,
+        blank=True,
+        verbose_name="Цена (₽)",
+        help_text="Оставьте пустым, если интересен только обмен"
+    )
     created_at = models.DateTimeField(
         auto_now_add=True,
         verbose_name="Дата добавления",
@@ -105,10 +117,9 @@ class Item(models.Model):
     class Meta:
         verbose_name = "Вещь"
         verbose_name_plural = "Вещи"
-        ordering = ['-created_at']  # Новые вещи сверху
+        ordering = ['-created_at']
 
 
-# Таблица 4: Заявка на обмен
 class ExchangeRequest(models.Model):
     """Заявка на обмен вещами между пользователями"""
     STATUS_CHOICES = [

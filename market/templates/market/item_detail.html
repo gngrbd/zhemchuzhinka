@@ -54,6 +54,17 @@
 
                     <!-- Детали -->
                     <div class="item-details">
+                        <p>
+                            <strong>Условия:</strong>
+                            {% if item.price %}
+                                Обмен или продажа за {{ item.price }} ₽
+                            {% else %}
+                                Только обмен
+                            {% endif %}
+                        </p>
+                        {% if item.exchange_wishlist %}
+                        <p><strong>Хочу получить взамен:</strong> {{ item.exchange_wishlist }}</p>
+                        {% endif %}
                         <p><strong>Владелец:</strong> {{ item.owner.username }}</p>
                         <p><strong>Добавлено:</strong> {{ item.created_at|date:"d.m.Y H:i" }}</p>
                     </div>

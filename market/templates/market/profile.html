@@ -58,6 +58,9 @@
         <div class="exchange-request-card sent">
             <p><strong>Я предлагаю:</strong> {{ req.offered_item.title }}</p>
             <p><strong>Хочу получить:</strong> {{ req.wanted_item.title }}</p>
+            {% if req.comment %}
+                <p><strong>Комментарий:</strong> {{ req.comment }}</p>
+            {% endif %}
             <p><strong>Статус:</strong> 
                 {% if req.status == 'pending' %}
                     <span class="status-pending">⏳ На рассмотрении</span>
@@ -87,6 +90,9 @@
             <p><strong>От:</strong> {{ req.from_user.username }}</p>
             <p><strong>Предлагает:</strong> {{ req.offered_item.title }}</p>
             <p><strong>За вашу вещь:</strong> {{ req.wanted_item.title }}</p>
+            {% if req.comment %}
+                <p><strong>Комментарий:</strong> {{ req.comment }}</p>
+            {% endif %}
             <p><strong>Статус:</strong> 
                 {% if req.status == 'pending' %}
                     <span class="status-pending">⏳ На рассмотрении</span>
@@ -97,6 +103,23 @@
                 {% endif %}
             </p>
             <p style="font-size: 0.85rem; color: var(--pearl-muted);">{{ req.created_at|date:"d.m.Y H:i" }}</p>
+
+            {% if req.status == 'pending' %}
+            <div style="margin-top: 12px; display: flex; gap: 10px; flex-wrap: wrap;">
+                <form method="post" action="{% url 'market:respond_exchange_request' req.id 'accept' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn-pearl" style="padding: 8px 16px; font-size: 0.9rem; background-color: #28a745; border: none;">
+                        ✅ Принять
+                    </button>
+                </form>
+                <form method="post" action="{% url 'market:respond_exchange_request' req.id 'reject' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn-pearl" style="padding: 8px 16px; font-size: 0.9rem; background-color: #dc3545; border: none;">
+                        ❌ Отклонить
+                    </button>
+                </form>
+            </div>
+            {% endif %}
         </div>
         {% endfor %}
     {% else %}

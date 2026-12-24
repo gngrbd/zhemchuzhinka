@@ -22,14 +22,28 @@
                     <h5 class="card-title">{{ item.title }}</h5>
                 </div>
 
-                <!-- БЕЙДЖИ: категория + статус -->
+                <!-- БЕЙДЖИ: категория + статус + условия -->
                 <div class="card-pearl-badges">
                     <span class="badge-pearl badge-category">{{ item.category.name }}</span>
                     <span class="badge-pearl badge-status">{{ item.get_status_display }}</span>
+                    {% if item.allow_money %}
+                        <span class="badge-pearl badge-category">
+                            💰 {% if item.price %}Обмен или {{ item.price }} ₽{% else %}Возможен обмен на деньги{% endif %}
+                        </span>
+                    {% else %}
+                        <span class="badge-pearl badge-category">🤝 Только обмен</span>
+                    {% endif %}
                 </div>
 
                 <!-- ОПИСАНИЕ -->
                 <p class="card-pearl-desc">{{ item.description|truncatewords:18 }}</p>
+
+                <!-- ПОЖЕЛАНИЕ К ОБМЕНУ -->
+                {% if item.exchange_wishlist %}
+                <p class="card-pearl-desc" style="font-size: 0.85rem; background: rgba(255, 255, 255, 0.14); padding: 6px 10px; border-radius: 8px;">
+                    🔄 <strong>Ищу:</strong> {{ item.exchange_wishlist|truncatewords:10 }}
+                </p>
+                {% endif %}
 
                 <!-- ПОДВАЛ: дата -->
                 <div class="card-pearl-footer">
