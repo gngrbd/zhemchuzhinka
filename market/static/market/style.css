@@ -742,7 +742,7 @@ h1, h2, h3, h4 {
     color: #C9C3E6;
 }
 
-/* Спокойное уведомление (вместо стандартного голубого Bootstrap) */
+/* Чтобы глаз не дергался. */
 .alert.alert-info {
     background-color: #F2EFF9;
     color: var(--pearl-dark);
@@ -768,4 +768,38 @@ h1, h2, h3, h4 {
     background-color: var(--pearl-bg);
     color: var(--pearl-dark);
     border: 1px solid var(--pearl-muted);
+}
+
+
+/* Исправление штуки с подвалом */
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+
+/* Т.к. я дурная, я забыла, что надо всему сделать вонючий интерфейс и теперь в самом конце я меняю для отмены заявки цвет окощка 
+потому что у меня глаз дергается. */
+.alert.alert-success {
+    background-color: #F2EFF9;
+    color: var(--pearl-dark);
+    border: 1px solid var(--pearl-primary);
+    border-left: 4px solid var(--pearl-accent);
+    border-radius: 10px;
+}
+
+[data-theme="dark"] .alert.alert-success {
+    background-color: #2D3748;
+    color: #E2E8F0;
+    border: 1px solid #4A5568;
+    border-left: 4px solid #B7D7F5;
+}
+
+[data-theme="dark"] .alert.alert-success .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
 }

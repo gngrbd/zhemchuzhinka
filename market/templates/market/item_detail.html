@@ -75,7 +75,7 @@
 
                     <!-- Кнопка обмена -->
                     {% if user.is_authenticated and item.owner != user %}
-                        <p style="text-align: center; color: var(--pearl-text); opacity: 0.7; font-style: italic; margin: 0;">
+                        <a href="{% url 'market:create_exchange_request' item.id %}" class="btn-exchange">
                             🤝 Предложить обмен
                         </a>
                     {% elif user.is_authenticated and item.owner == user %}
