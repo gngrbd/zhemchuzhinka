@@ -5,7 +5,7 @@
 {% block content %}
 <!-- Ссылка назад -->
 <div class="mb-4">
-    <a href="{% url 'market:home' %}" class="text-decoration-none" style="color: var(--pearl-primary); font-weight: 500;">
+    <a href="{% url 'market:home' %}" class="text-decoration-none" style="color: var(--pearl-dark); font-weight: 500;">
         ← Назад к списку вещей
     </a>
 </div>
@@ -56,8 +56,12 @@
                     <div class="item-details">
                         <p>
                             <strong>Условия:</strong>
-                            {% if item.price %}
-                                Обмен или продажа за {{ item.price }} ₽
+                            {% if item.allow_money %}
+                                {% if item.price %}
+                                    Обмен или продажа за {{ item.price }} ₽
+                                {% else %}
+                                    Возможен обмен на деньги
+                                {% endif %}
                             {% else %}
                                 Только обмен
                             {% endif %}
@@ -71,11 +75,11 @@
 
                     <!-- Кнопка обмена -->
                     {% if user.is_authenticated and item.owner != user %}
-                        <a href="{% url 'market:create_exchange_request' item.id %}" class="btn-exchange">
+                        <p style="text-align: center; color: var(--pearl-text); opacity: 0.7; font-style: italic; margin: 0;">
                             🤝 Предложить обмен
                         </a>
                     {% elif user.is_authenticated and item.owner == user %}
-                        <p style="text-align: center; color: var(--pearl-muted); font-style: italic; margin: 0;">
+                        <p style="text-align: center; color: var(--pearl-text); opacity: 0.75; font-style: italic; margin: 0;">
                             Это ваша вещь
                         </p>
                     {% else %}

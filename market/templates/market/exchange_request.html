@@ -15,14 +15,23 @@
         ← Вернуться к вещи
     </a>
 
-    <form method="POST" style="display: flex; flex-direction: column; gap: 15px;">
-        {% csrf_token %}
+    {% if has_items %}
+        <form method="POST" style="display: flex; flex-direction: column; gap: 15px;">
+            {% csrf_token %}
 
-        {{ form.as_p }}
+            {{ form.as_p }}
 
-        <button type="submit" class="btn-pearl" style="padding: 14px; font-size: 16px;">
-            Отправить предложение
-        </button>
-    </form>
+            <button type="submit" class="btn-pearl" style="padding: 14px; font-size: 16px;">
+                Отправить предложение
+            </button>
+        </form>
+    {% else %}
+        <p style="margin: 10px 0 20px;">
+            У вас пока нет доступных вещей для обмена.
+        </p>
+        <a href="{% url 'market:add_item' %}" class="btn-pearl" style="display: inline-block; padding: 12px 20px;">
+            Добавить первую вещь
+        </a>
+    {% endif %}
 </div>
 {% endblock %}

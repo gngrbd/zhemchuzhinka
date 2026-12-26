@@ -57,10 +57,16 @@
                         <a class="nav-link" href="{% url 'market:profile' %}">Профиль</a>
                     </li>
 
-                    {% if user.is_authenticated %}
+{% if user.is_authenticated %}
                         <li class="nav-item">
-                            <a class="nav-link" href="{% url 'market:logout' %}">Выйти ({{ user.username }})</a>
+                            <form method="post" action="{% url 'market:logout' %}" class="m-0">
+                                {% csrf_token %}
+                                <button type="submit" class="nav-link border-0 bg-transparent">
+                                    Выйти ({{ user.username }})
+                                </button>
+                            </form>
                         </li>
+
                     {% else %}
                         <li class="nav-item">
                             <a class="nav-link" href="{% url 'market:login' %}">Войти</a>
@@ -74,8 +80,19 @@
         </div>
     </nav>
 
-    <!-- КОНТЕНТ -->
+<!-- КОНТЕНТ -->
     <main class="container my-4">
+        {% if messages %}
+        <div class="mb-3">
+            {% for message in messages %}
+                <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags|default:'info' }}{% endif %} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Закрыть"></button>
+                </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
         {% block content %}
         {% endblock %}
     </main>

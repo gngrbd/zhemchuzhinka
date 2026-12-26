@@ -18,6 +18,7 @@ urlpatterns = [
     path('logout/', views.user_logout, name='logout'),
 
     path('item/<int:wanted_item_id>/exchange/', views.create_exchange_request, name='create_exchange_request'),
+    path('exchange/<int:request_id>/cancel/', views.cancel_exchange_request, name='cancel_exchange_request'),
     path('exchange/<int:request_id>/<str:action>/', views.respond_exchange_request, name='respond_exchange_request'),
 
     path('about/', views.about, name='about'),

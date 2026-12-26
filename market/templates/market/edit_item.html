@@ -23,3 +23,27 @@
     </form>
 </div>
 {% endblock %}
+
+<script>
+    (function () {
+        const checkbox = document.getElementById('id_allow_money');
+        const priceInput = document.getElementById('id_price');
+        if (!checkbox || !priceInput) return;
+
+        const priceWrapper = priceInput.closest('p');
+
+        function togglePrice() {
+            if (checkbox.checked) {
+                if (priceWrapper) priceWrapper.style.display = '';
+                priceInput.disabled = false;
+            } else {
+                if (priceWrapper) priceWrapper.style.display = 'none';
+                priceInput.disabled = true;
+                priceInput.value = '';
+            }
+        }
+
+        checkbox.addEventListener('change', togglePrice);
+        togglePrice();
+    })();
+</script>

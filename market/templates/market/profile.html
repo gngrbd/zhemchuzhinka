@@ -7,7 +7,10 @@
 <div class="profile-greeting">
     <h2>👋 Привет, {{ user.username }}!</h2>
     <p>Добро пожаловать в личный кабинет Жемчужинки</p>
-    <a href="{% url 'market:logout' %}" class="btn-logout">Выйти</a>
+    <form method="post" action="{% url 'market:logout' %}" style="display: inline;">
+        {% csrf_token %}
+        <button type="submit" class="btn-logout">Выйти</button>
+    </form>
 </div>
 
 <!-- Мои вещи -->
@@ -71,6 +74,16 @@
                 {% endif %}
             </p>
             <p style="font-size: 0.85rem; color: var(--pearl-muted);">{{ req.created_at|date:"d.m.Y H:i" }}</p>
+            {% if req.status == 'pending' %}
+            <div style="margin-top: 12px;">
+                <form method="post" action="{% url 'market:cancel_exchange_request' req.id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn-pearl" style="padding: 8px 16px; font-size: 0.9rem; background-color: #dc3545; border: none;">
+                        Отменить заявку
+                    </button>
+                </form>
+            </div>
+            {% endif %}
         </div>
         {% endfor %}
     {% else %}

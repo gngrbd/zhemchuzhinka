@@ -3,11 +3,49 @@
 {% block title %}Главная страница{% endblock %}
 
 {% block content %}
-<div class="row mb-4">
+<div class="row mb-3">
     <div class="col-12">
         <h2 class="text-center">Доступные вещи для обмена</h2>
     </div>
 </div>
+
+<!-- ФИЛЬТРЫ И ПОИСК -->
+<form method="get" class="filter-bar mb-4">
+    <div class="row g-2 align-items-end">
+        <div class="col-12 col-md-4">
+            <label for="search-q" class="form-label mb-1">Поиск</label>
+            <input type="text" id="search-q" name="q" value="{{ query }}"
+                   class="form-control" placeholder="Название или описание...">
+        </div>
+        <div class="col-12 col-md-3">
+            <label for="filter-category" class="form-label mb-1">Категория</label>
+            <select id="filter-category" name="category" class="form-select">
+                <option value="">Все категории</option>
+                {% for cat in categories %}
+                    <option value="{{ cat.id }}"
+                            {% if selected_category == cat.id|stringformat:"s" %}selected{% endif %}>
+                        {{ cat.name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-12 col-md-auto">
+            <div class="form-check mb-2">
+                <input class="form-check-input" type="checkbox" id="filter-allow-money"
+                       name="allow_money" {% if allow_money %}checked{% endif %}>
+                <label class="form-check-label" for="filter-allow-money">
+                    Возможен обмен за деньги
+                </label>
+            </div>
+        </div>
+        <div class="col-12 col-md-auto ms-md-auto d-flex gap-2">
+            <button type="submit" class="btn-pearl">Найти</button>
+            {% if query or selected_category or allow_money %}
+                <a href="{% url 'market:home' %}" class="btn btn-outline-secondary d-flex align-items-center">Сбросить</a>
+            {% endif %}
+        </div>
+    </div>
+</form>
 
 {% if items %}
 <div class="row g-4">
@@ -36,12 +74,12 @@
                 </div>
 
                 <!-- ОПИСАНИЕ -->
-                <p class="card-pearl-desc">{{ item.description|truncatewords:18 }}</p>
+                <p class="card-pearl-desc card-pearl-desc-clamp">{{ item.description|truncatechars:85 }}</p>
 
                 <!-- ПОЖЕЛАНИЕ К ОБМЕНУ -->
                 {% if item.exchange_wishlist %}
                 <p class="card-pearl-desc" style="font-size: 0.85rem; background: rgba(255, 255, 255, 0.14); padding: 6px 10px; border-radius: 8px;">
-                    🔄 <strong>Ищу:</strong> {{ item.exchange_wishlist|truncatewords:10 }}
+                    🔄 <strong>Ищу:</strong> {{ item.exchange_wishlist|truncatechars:45 }}
                 </p>
                 {% endif %}
 
@@ -55,10 +93,49 @@
     </div>
     {% endfor %}
 </div>
+
+<!-- ПАГИНАЦИЯ -->
+{% if page_obj.has_other_pages %}
+<nav aria-label="Страницы каталога" class="mt-4">
+    <ul class="pagination justify-content-center">
+        {% if page_obj.has_previous %}
+            <li class="page-item">
+                <a class="page-link" href="?{% if filter_query %}{{ filter_query }}&{% endif %}page={{ page_obj.previous_page_number }}">
+                    ← Назад
+                </a>
+            </li>
+        {% else %}
+            <li class="page-item disabled"><span class="page-link">← Назад</span></li>
+        {% endif %}
+
+        <li class="page-item disabled">
+            <span class="page-link">
+                Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}
+            </span>
+        </li>
+
+        {% if page_obj.has_next %}
+            <li class="page-item">
+                <a class="page-link" href="?{% if filter_query %}{{ filter_query }}&{% endif %}page={{ page_obj.next_page_number }}">
+                    Вперёд →
+                </a>
+            </li>
+        {% else %}
+            <li class="page-item disabled"><span class="page-link">Вперёд →</span></li>
+        {% endif %}
+    </ul>
+</nav>
+{% endif %}
+
 {% else %}
 <div class="row">
     <div class="col-12 text-center">
-        <p class="text-muted">Пока нет доступных вещей для обмена.</p>
+        {% if query or selected_category or allow_money %}
+            <p class="text-muted">Ничего не найдено по выбранным фильтрам.</p>
+            <a href="{% url 'market:home' %}" class="btn-pearl text-decoration-none d-inline-block">Сбросить фильтры</a>
+        {% else %}
+            <p class="text-muted">Пока нет доступных вещей для обмена.</p>
+        {% endif %}
     </div>
 </div>
 {% endif %}

@@ -5,7 +5,7 @@
     --pearl-bg:        #E8EEF5;  /* лавандовый фон страницы */
     --pearl-primary:   #9BA4D5;  /* лавандовый (шапка) */
     --pearl-dark:      #2D3561;  /* тёмно-синий (текст) */
-    --pearl-accent:    #683343;  /* бордовый (карточки) */
+    --pearl-accent:    #4b2430;  /* бордовый (карточки) */
     --pearl-gold:      #9FD8CB;  /* бирюзовый (бейджи) */
     --pearl-muted:     #C8D6E0;  /* серо-голубой (границы) */
     --pearl-text:      #2B2D42;  /* основной текст */
@@ -18,8 +18,8 @@
     --pearl-bg:        #1A202C;  /* тёмный фон страницы */
     --pearl-primary:   #4A5568;  /* приглушённый лавандовый для шапки */
     --pearl-dark:      #E2E8F0;  /* светлый текст заголовков */
-    --pearl-accent:    #7e77aa;  /* чуть светлее бордовый для контраста */
-    --pearl-gold:      #9FD8CB;  /* горчичный остаётся ярким акцентом */
+    --pearl-accent:    #7e77aa;  /* фиолетовый акцент карточек */
+    --pearl-gold:      #C9C3E6;  /* лавандово-жемчужный акцент в тёмной теме */
     --pearl-muted:     #2D3748;  /* тёмные границы */
     --pearl-text:      #CBD5E0;  /* светлый основной текст */
 }
@@ -184,6 +184,14 @@ h1, h2, h3, h4 {
     font-size: 0.95rem;
     line-height: 1.5;
     margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.card-pearl-desc-clamp {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 }
 
 /* Подвал карточки */
@@ -310,6 +318,7 @@ h1, h2, h3, h4 {
     font-size: 1.05rem;
     line-height: 1.7;
     margin: 0;
+    overflow-wrap: anywhere;
 }
 
 .item-details {
@@ -565,4 +574,198 @@ h1, h2, h3, h4 {
 [data-theme="dark"] .profile-section .helptext,
 [data-theme="dark"] .profile-section label {
     color: var(--pearl-text);
+}
+
+/* ============================================
+   ФИЛЬТРЫ И ПАГИНАЦИЯ НА ГЛАВНОЙ
+   ============================================ */
+.filter-bar {
+    background-color: #fff;
+    border: 1px solid var(--pearl-muted);
+    border-radius: 12px;
+    padding: 16px 20px;
+    box-shadow: 0 2px 10px rgba(45, 53, 97, 0.08);
+}
+
+.filter-bar label {
+    color: var(--pearl-dark);
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.pagination .page-link {
+    color: var(--pearl-dark);
+    border-color: var(--pearl-muted);
+}
+
+.pagination .page-link:hover {
+    background-color: var(--pearl-primary);
+    border-color: var(--pearl-primary);
+    color: #fff;
+}
+
+.pagination .page-item.disabled .page-link {
+    color: #6c757d;
+}
+
+[data-theme="dark"] .filter-bar {
+    background-color: #2D3748;
+    border-color: #4A5568;
+}
+
+[data-theme="dark"] .filter-bar label {
+    color: var(--pearl-text);
+}
+
+[data-theme="dark"] .filter-bar .form-control,
+[data-theme="dark"] .filter-bar .form-select {
+    background-color: #1A202C;
+    color: #E2E8F0;
+    border-color: #4A5568;
+    color-scheme: dark;
+}
+
+[data-theme="dark"] .filter-bar .form-control::placeholder {
+    color: #A0AEC0;
+}
+
+[data-theme="dark"] .filter-bar .btn-outline-secondary {
+    color: var(--pearl-text);
+    border-color: #4A5568;
+}
+
+[data-theme="dark"] .filter-bar .btn-outline-secondary:hover {
+    background-color: #4A5568;
+    color: #fff;
+}
+
+[data-theme="dark"] .pagination .page-link {
+    background-color: #2D3748;
+    border-color: #4A5568;
+    color: var(--pearl-text);
+}
+
+[data-theme="dark"] .pagination .page-link:hover {
+    background-color: var(--pearl-accent);
+    border-color: var(--pearl-accent);
+    color: #fff;
+}
+
+[data-theme="dark"] .pagination .page-item.disabled .page-link {
+    background-color: #1A202C;
+    color: #718096;
+}
+
+/* ============================================
+   РАЗДЕЛЬНЫЕ ЦВЕТА БЕЙДЖЕЙ И ТЕГОВ (ТОЛЬКО ТЁМНАЯ ТЕМА)
+   ============================================ */
+[data-theme="dark"] {
+    /* 1. Главная: «Доступна для обмена» на фиолетовых карточках */
+    --home-status-bg: #d9cce1;
+    --home-status-text: #141221;
+
+    /* 2. Страница вещи: «Доступна для обмена» */
+    --detail-status-bg: #d9cce1;
+    --detail-status-text: #1A202C;
+
+    /* 3. Страница вещи: теги («Как новое» и т.д.) */
+    --detail-tag-bg: #d9cce1;
+    --detail-tag-text: #1A202C;
+
+    /* 4. Страница вещи: категория */
+    --detail-category-bg: #1B2741;
+    --detail-category-text: #CBD5E0;
+}
+
+/* Рамка карточки вещи в тёмной теме */
+[data-theme="dark"] .item-info-box {
+    border-color: var(--pearl-accent);
+}
+
+[data-theme="dark"] .item-detail-container {
+    border: 1px solid #4A5568;
+}
+
+/* Категория на странице вещи (только тёмная тема) */
+[data-theme="dark"] .item-meta .badge-category {
+    background-color: var(--detail-category-bg);
+    color: var(--detail-category-text);
+    border: 1px solid #4A5568;
+}
+
+/* 1. Статус на карточках главной (только тёмная тема) */
+[data-theme="dark"] .card-pearl .badge-status {
+    background-color: var(--home-status-bg);
+    color: var(--home-status-text);
+}
+
+/* 2. Статус на странице одной вещи (только тёмная тема) */
+[data-theme="dark"] .item-meta .badge-status {
+    background-color: var(--detail-status-bg);
+    color: var(--detail-status-text);
+    border: none;
+}
+
+/* Статус в личном кабинете (только тёмная тема) */
+[data-theme="dark"] .profile-item-card .badge-status {
+    background-color: var(--detail-status-bg);
+    color: var(--detail-status-text);
+    border: none;
+}
+
+/* 3. Теги на странице одной вещи (только тёмная тема) */
+[data-theme="dark"] .tag-badge {
+    background-color: var(--detail-tag-bg);
+    color: var(--detail-tag-text);
+    border: none;
+}
+
+/* Подвал в тёмной теме */
+[data-theme="dark"] .footer-pearl {
+    background-color: #111827;
+    color: #E2E8F0;
+}
+
+/* Подписи в блоке деталей и профиле (тёмная тема) */
+[data-theme="dark"] .item-details strong,
+[data-theme="dark"] .profile-item-card h4,
+[data-theme="dark"] .empty-state a {
+    color: #B7BCE8;
+}
+
+[data-theme="dark"] .empty-state {
+    color: #A0AEC0;
+}
+
+/* Статус заявки «На рассмотрении» в профиле (тёмная тема) */
+[data-theme="dark"] .status-pending {
+    color: #C9C3E6;
+}
+
+/* Спокойное уведомление (вместо стандартного голубого Bootstrap) */
+.alert.alert-info {
+    background-color: #F2EFF9;
+    color: var(--pearl-dark);
+    border: 1px solid var(--pearl-primary);
+    border-left: 4px solid var(--pearl-primary);
+    border-radius: 10px;
+}
+
+[data-theme="dark"] .alert.alert-info {
+    background-color: #2D3748;
+    color: #E2E8F0;
+    border: 1px solid #4A5568;
+    border-left: 4px solid #7e77aa;
+}
+
+/* Чтобы крестик закрытия не пропадал на тёмном фоне */
+[data-theme="dark"] .alert.alert-info .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+/* Категория на странице вещи (светлая тема) */
+.item-meta .badge-category {
+    background-color: var(--pearl-bg);
+    color: var(--pearl-dark);
+    border: 1px solid var(--pearl-muted);
 }
