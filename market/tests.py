@@ -403,6 +403,7 @@ class AuthAndProfileViewsTest(TestCase):
         response = self.client.get(reverse('market:logout'))
         self.assertEqual(response.status_code, 302)
         self.assertFalse(response.wsgi_request.user.is_authenticated)
+        response = self.client.get(reverse('market:logout'))
 
 
 class ExchangeViewsTest(TestCase):
@@ -507,3 +508,5 @@ class ExchangeViewsTest(TestCase):
             reverse('market:respond_exchange_request', args=[req.id, 'accept'])
         )
         self.assertEqual(response.status_code, 404)
+
+        
